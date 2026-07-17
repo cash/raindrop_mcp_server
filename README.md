@@ -17,9 +17,10 @@ An MCP (Model Context Protocol) server that exposes Raindrop.io's bookmark manag
 ## Getting Your Raindrop API Token
 
 1. Log in to [Raindrop.io](https://raindrop.io)
-2. Go to **Settings** → **Developer** (or visit [https://raindrop.io/settings/developer](https://raindrop.io/settings/developer))
-3. Find or generate your **Personal Access Token**
-4. Copy the token — you'll need it for the `.env` file
+2. Go to [Developer Integrations](https://app.raindrop.io/settings/integrations)
+3. Select **Create new app** and enter an app name
+4. Click the name of your app and create a test token
+5. Copy the test token — you'll need it for the `.env` file
 
 ## Setup
 
@@ -37,15 +38,6 @@ cp .env.example .env
 ```
 
 Edit `.env` with your values:
-
-```env
-RAINDROP_ACCESS_TOKEN=your_personal_access_token_here
-HOST=0.0.0.0
-PORT=8000
-COLLECTION_CACHE_TTL_SECONDS=86400
-LOG_LEVEL=INFO
-RAINDROP_API_BASE=https://api.raindrop.io/rest/v1
-```
 
 | Variable                       | Description                 | Default   |
 |--------------------------------|-----------------------------|-----------|
@@ -75,6 +67,16 @@ uv run python app.py
 ```
 
 The server starts an MCP endpoint on the configured host and port using the `streamable-http` transport.
+
+## Testing the Server
+
+After starting the server, verify it works with the included test script:
+
+```bash
+bash test_list_collections.sh
+```
+
+The script reads your `.env` file, initializes an MCP session, and calls `list_collections` to confirm the server is responding correctly.
 
 ## Running Tests
 
