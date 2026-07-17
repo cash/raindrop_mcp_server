@@ -1,0 +1,22 @@
+[project]
+name = "raindrop-mcp-server"
+version = "0.1.0"
+description = "MCP server for Raindrop.io bookmark management"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp[cli]>=1.28,<2",
+    "requests>=2.32",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["app"]
